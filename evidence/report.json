@@ -1,0 +1,308 @@
+[
+  {
+    "file": "job1.html",
+    "capturedFrom": "https://corporate.target.com/jobs/w24/02/sr-operations-research-scientist",
+    "title": "Sr Operations Research Scientist",
+    "identifier": "R0000452402",
+    "datePosted": "2026-09-08",
+    "address": {
+      "locality": "Bangalore",
+      "regionRaw": "Karnataka",
+      "country": "IN"
+    },
+    "geo": {
+      "latitude": "13.041938000",
+      "longitude": "77.619796000"
+    },
+    "descriptionHeadAsServed": "&lt;p&gt;&lt;b&gt;&lt;span&gt;Role- Senior Operations Research Scientist &#x2013; Supply Chain Network Optimization&lt;/span&gt;&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Target&lt;/b&g",
+    "descriptionHeadAfterFix": "<p><b><span>Role- Senior Operations Research Scientist – Supply Chain Network Optimization</span></b></p><p><b>Target</b></p><p>As a Fortune 50 company with more than 400,000 team ",
+    "errors": [
+      "description contains HTML-escaped markup (consumers show \"&lt;p&gt;\" as text)"
+    ],
+    "warnings": [
+      "validThrough missing (recommended by Google Jobs)",
+      "hiringOrganization.url missing"
+    ],
+    "fixChanges": [
+      "description carried escaped markup; decoded once"
+    ],
+    "validThroughAfterFix": "2026-10-23"
+  },
+  {
+    "file": "job10.html",
+    "capturedFrom": "https://corporate.target.com/jobs/w26/79/engineer-target-india",
+    "title": "Engineer - Target India",
+    "identifier": "R0000482679",
+    "datePosted": "2026-12-16",
+    "address": {
+      "locality": "Bangalore",
+      "regionRaw": "Karn&#x101;taka",
+      "country": "IN"
+    },
+    "geo": {
+      "latitude": "12.863059000",
+      "longitude": "76.471949000"
+    },
+    "descriptionHeadAsServed": "&lt;p&gt;&lt;b&gt;About us:&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Working at Target means helping all families discover the joy of everyday life. We bring that vision to life through our val",
+    "descriptionHeadAfterFix": "<p><b>About us:</b></p><p>Working at Target means helping all families discover the joy of everyday life. We bring that vision to life through our values and culture. <a href=\"http",
+    "errors": [
+      "description contains HTML-escaped markup (consumers show \"&lt;p&gt;\" as text)",
+      "jobLocation.address.addressRegion contains escaped characters (Karn&#x101;taka)",
+      "jobLocation.geo is 126 km from the Manyata Embassy Business Park office"
+    ],
+    "warnings": [
+      "validThrough missing (recommended by Google Jobs)",
+      "hiringOrganization.url missing"
+    ],
+    "fixChanges": [
+      "description carried escaped markup; decoded once",
+      "addressRegion carried escaped characters; decoded",
+      "geo was 126 km from Manyata Embassy Business Park; replaced with the office coordinates"
+    ],
+    "validThroughAfterFix": "2027-01-30"
+  },
+  {
+    "file": "job2.html",
+    "capturedFrom": "https://corporate.target.com/jobs/w64/30/capability-lead-planning-inventory-management",
+    "title": "Capability Lead Planning &amp; Inventory Management",
+    "identifier": "R0000476430",
+    "datePosted": "2026-11-06",
+    "address": {
+      "locality": "Bangalore",
+      "regionRaw": "Karnataka",
+      "country": "IN"
+    },
+    "geo": {
+      "latitude": "13.041938000",
+      "longitude": "77.619796000"
+    },
+    "descriptionHeadAsServed": "&lt;p&gt;&lt;b&gt;About us:&lt;/b&gt;&lt;/p&gt;&lt;p&gt;As a Fortune 50 company with more than 400,000 team members worldwide, Target is an iconic brand and one of America&amp;#39;",
+    "descriptionHeadAfterFix": "<p><b>About us:</b></p><p>As a Fortune 50 company with more than 400,000 team members worldwide, Target is an iconic brand and one of America's leading retailers. <span><span>Joini",
+    "errors": [
+      "description contains HTML-escaped markup (consumers show \"&lt;p&gt;\" as text)"
+    ],
+    "warnings": [
+      "validThrough missing (recommended by Google Jobs)",
+      "hiringOrganization.url missing"
+    ],
+    "fixChanges": [
+      "description carried escaped markup; decoded once"
+    ],
+    "validThroughAfterFix": "2026-12-21"
+  },
+  {
+    "file": "job3.html",
+    "capturedFrom": "https://corporate.target.com/jobs/w65/65/lead-engineer-target-india",
+    "title": "Lead Engineer - Target India",
+    "identifier": "R0000476565",
+    "datePosted": "2026-10-06",
+    "address": {
+      "locality": "Bangalore",
+      "regionRaw": "Karnataka",
+      "country": "IN"
+    },
+    "geo": {
+      "latitude": "13.041938000",
+      "longitude": "77.619796000"
+    },
+    "descriptionHeadAsServed": "&lt;p&gt;&lt;b&gt;About Us:&#x202F;&lt;/b&gt; &lt;/p&gt;&lt;p&gt;As a Fortune 50 company with more than 400,000 team members worldwide, Target is an iconic brand and one of America",
+    "descriptionHeadAfterFix": "<p><b>About Us: </b> </p><p>As a Fortune 50 company with more than 400,000 team members worldwide, Target is an iconic brand and one of America's leading retailers. At Target, we h",
+    "errors": [
+      "description contains HTML-escaped markup (consumers show \"&lt;p&gt;\" as text)"
+    ],
+    "warnings": [
+      "validThrough missing (recommended by Google Jobs)",
+      "hiringOrganization.url missing"
+    ],
+    "fixChanges": [
+      "description carried escaped markup; decoded once"
+    ],
+    "validThroughAfterFix": "2026-11-20"
+  },
+  {
+    "file": "job4.html",
+    "capturedFrom": "https://corporate.target.com/jobs/w65/94/sr-engineer-tp",
+    "title": "Sr Engineer TP",
+    "identifier": "R0000476594",
+    "datePosted": "2026-10-19",
+    "address": {
+      "locality": "Bangalore",
+      "regionRaw": "Karnataka",
+      "country": "IN"
+    },
+    "geo": {
+      "latitude": "12.863059000",
+      "longitude": "76.471949000"
+    },
+    "descriptionHeadAsServed": "&lt;p&gt;&lt;b&gt;About Us:&lt;/b&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;As a Fortune 50 company with more than 4000,000 team members worldwide, Target is an iconic brand and one of Ameri",
+    "descriptionHeadAfterFix": "<p><b>About Us:</b><br></p><p>As a Fortune 50 company with more than 4000,000 team members worldwide, Target is an iconic brand and one of America's leading retailers.</p><p>Workin",
+    "errors": [
+      "description contains HTML-escaped markup (consumers show \"&lt;p&gt;\" as text)",
+      "jobLocation.geo is 126 km from the Manyata Embassy Business Park office"
+    ],
+    "warnings": [
+      "validThrough missing (recommended by Google Jobs)",
+      "hiringOrganization.url missing"
+    ],
+    "fixChanges": [
+      "description carried escaped markup; decoded once",
+      "geo was 126 km from Manyata Embassy Business Park; replaced with the office coordinates"
+    ],
+    "validThroughAfterFix": "2026-12-03"
+  },
+  {
+    "file": "job5.html",
+    "capturedFrom": "https://corporate.target.com/jobs/w70/28/lead-engineer-backend",
+    "title": "Lead Engineer- Backend",
+    "identifier": "R0000387028",
+    "datePosted": "2026-12-15",
+    "address": {
+      "locality": "Bangalore",
+      "regionRaw": "Karnataka",
+      "country": "IN"
+    },
+    "geo": {
+      "latitude": "13.041938000",
+      "longitude": "77.619796000"
+    },
+    "descriptionHeadAsServed": "&lt;p&gt;&lt;b&gt;About Us:&lt;/b&gt; As a Fortune 50 company with more than 400,000 team members worldwide, Target is an iconic brand and one of America&amp;#39;s leading retailer",
+    "descriptionHeadAfterFix": "<p><b>About Us:</b> As a Fortune 50 company with more than 400,000 team members worldwide, Target is an iconic brand and one of America's leading retailers. At Target, we have a ti",
+    "errors": [
+      "description contains HTML-escaped markup (consumers show \"&lt;p&gt;\" as text)"
+    ],
+    "warnings": [
+      "validThrough missing (recommended by Google Jobs)",
+      "hiringOrganization.url missing"
+    ],
+    "fixChanges": [
+      "description carried escaped markup; decoded once"
+    ],
+    "validThroughAfterFix": "2027-01-29"
+  },
+  {
+    "file": "job6.html",
+    "capturedFrom": "https://corporate.target.com/jobs/w77/14/principal-engineer-target-india",
+    "title": "Principal Engineer - Target India",
+    "identifier": "R0000477714",
+    "datePosted": "2026-12-15",
+    "address": {
+      "locality": "Bangalore",
+      "regionRaw": "Karn&#x101;taka",
+      "country": "IN"
+    },
+    "geo": {
+      "latitude": "12.863059000",
+      "longitude": "76.471949000"
+    },
+    "descriptionHeadAsServed": "&lt;p&gt;&lt;span&gt;About us&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span&gt;As a Fortune 50 company with more than 400,000 team members worldwide, Target is an iconic brand and one of",
+    "descriptionHeadAfterFix": "<p><span>About us</span></p><p><span>As a Fortune 50 company with more than 400,000 team members worldwide, Target is an iconic brand and one of America's leading retailers. Workin",
+    "errors": [
+      "description contains HTML-escaped markup (consumers show \"&lt;p&gt;\" as text)",
+      "jobLocation.address.addressRegion contains escaped characters (Karn&#x101;taka)",
+      "jobLocation.geo is 126 km from the Manyata Embassy Business Park office"
+    ],
+    "warnings": [
+      "validThrough missing (recommended by Google Jobs)",
+      "hiringOrganization.url missing"
+    ],
+    "fixChanges": [
+      "description carried escaped markup; decoded once",
+      "addressRegion carried escaped characters; decoded",
+      "geo was 126 km from Manyata Embassy Business Park; replaced with the office coordinates"
+    ],
+    "validThroughAfterFix": "2027-01-29"
+  },
+  {
+    "file": "job7.html",
+    "capturedFrom": "https://corporate.target.com/jobs/w30/32/apprentice-technology",
+    "title": "Apprentice - Technology",
+    "identifier": "R0000483032",
+    "datePosted": "2026-12-07",
+    "address": {
+      "locality": "Bangalore",
+      "regionRaw": "Karn&#x101;taka",
+      "country": "IN"
+    },
+    "geo": {
+      "latitude": "12.863059000",
+      "longitude": "76.471949000"
+    },
+    "descriptionHeadAsServed": "&lt;p&gt;&lt;b&gt;JOIN US AS APPRENTICE - Tech&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;About Target&lt;/b&gt;&lt;/p&gt;&lt;p&gt;As a Fortune 50 company with more than 400,000 team mem",
+    "descriptionHeadAfterFix": "<p><b>JOIN US AS APPRENTICE - Tech</b></p><p><b>About Target</b></p><p>As a Fortune 50 company with more than 400,000 team members worldwide, Target is an iconic brand and one of A",
+    "errors": [
+      "description contains HTML-escaped markup (consumers show \"&lt;p&gt;\" as text)",
+      "jobLocation.address.addressRegion contains escaped characters (Karn&#x101;taka)",
+      "jobLocation.geo is 126 km from the Manyata Embassy Business Park office"
+    ],
+    "warnings": [
+      "validThrough missing (recommended by Google Jobs)",
+      "hiringOrganization.url missing"
+    ],
+    "fixChanges": [
+      "description carried escaped markup; decoded once",
+      "addressRegion carried escaped characters; decoded",
+      "geo was 126 km from Manyata Embassy Business Park; replaced with the office coordinates"
+    ],
+    "validThroughAfterFix": "2027-01-21"
+  },
+  {
+    "file": "job8.html",
+    "capturedFrom": "https://corporate.target.com/jobs/w00/25/food-and-beverage-,-starbucks,-deli,-bakery-t2193",
+    "title": "Food and Beverage , Starbucks, Deli, Bakery (T2193)",
+    "identifier": "R0000470025",
+    "datePosted": "2026-09-23",
+    "address": {
+      "locality": "Maple Grove",
+      "regionRaw": "Minnesota",
+      "country": "US"
+    },
+    "geo": {
+      "latitude": "45.136208000",
+      "longitude": "-93.474429000"
+    },
+    "descriptionHeadAsServed": "&lt;p&gt;Starting Hourly Rate / Salario por Hora Inicial: $17.75 USD per hour&lt;/p&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;&lt;p&gt;&lt;b&gt;&lt;span&gt;ALL ABOUT TARGET&lt",
+    "descriptionHeadAfterFix": "<p>Starting Hourly Rate / Salario por Hora Inicial: $17.75 USD per hour</p><div><div><div><div><p><b><span>ALL ABOUT TARGET</span></b><span> </span></p></div><div><p><span><span>Wo",
+    "errors": [
+      "description contains HTML-escaped markup (consumers show \"&lt;p&gt;\" as text)"
+    ],
+    "warnings": [
+      "validThrough missing (recommended by Google Jobs)",
+      "no office profile for this location, so the coordinates were not checked",
+      "hiringOrganization.url missing"
+    ],
+    "fixChanges": [
+      "description carried escaped markup; decoded once"
+    ],
+    "validThroughAfterFix": "2026-11-07"
+  },
+  {
+    "file": "job9.html",
+    "capturedFrom": "https://corporate.target.com/jobs/w00/33/overnight-inbound-stocking-t2193",
+    "title": "Overnight Inbound (Stocking) (T2193)",
+    "identifier": "R0000470033",
+    "datePosted": "2026-09-23",
+    "address": {
+      "locality": "Maple Grove",
+      "regionRaw": "Minnesota",
+      "country": "US"
+    },
+    "geo": {
+      "latitude": "45.136208000",
+      "longitude": "-93.474429000"
+    },
+    "descriptionHeadAsServed": "&lt;p&gt;Starting Hourly Rate / Salario por Hora Inicial: $17.75 USD per hour&lt;/p&gt;&lt;div&gt;&lt;div&gt;&lt;div&gt;&lt;p&gt;&lt;b&gt;&lt;span&gt;ALL ABOUT TARGET&lt;/span&gt;&",
+    "descriptionHeadAfterFix": "<p>Starting Hourly Rate / Salario por Hora Inicial: $17.75 USD per hour</p><div><div><div><p><b><span>ALL ABOUT TARGET</span></b><span> </span></p><div><div><p><span><span>Working ",
+    "errors": [
+      "description contains HTML-escaped markup (consumers show \"&lt;p&gt;\" as text)"
+    ],
+    "warnings": [
+      "validThrough missing (recommended by Google Jobs)",
+      "no office profile for this location, so the coordinates were not checked",
+      "hiringOrganization.url missing"
+    ],
+    "fixChanges": [
+      "description carried escaped markup; decoded once"
+    ],
+    "validThroughAfterFix": "2026-11-07"
+  }
+]

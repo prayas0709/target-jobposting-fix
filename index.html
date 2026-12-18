@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JobPosting structured data on corporate.target.com</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 40px 20px 72px; background: #fbfbfa; color: #1b1b1b;
+         font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 780px; margin: 0 auto; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.01em; }
+  h2 { font-size: 19px; margin: 36px 0 10px; }
+  .sub { color: #5c5c5c; margin: 0 0 28px; }
+  p { margin: 0 0 14px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+         background: #f0efec; padding: 1px 5px; border-radius: 3px; }
+  pre { font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        background: #fff; border: 1px solid #e3e1dc; border-radius: 6px; padding: 14px 16px;
+        overflow-x: auto; margin: 0 0 16px; }
+  pre code { background: none; padding: 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 0 0 16px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid #e6e4df; vertical-align: top; }
+  th { font-weight: 600; background: #f5f4f1; }
+  ul { margin: 0 0 14px; padding-left: 22px; }
+  li { margin: 0 0 6px; }
+  .note { border-left: 3px solid #d8d5cd; padding: 2px 0 2px 14px; color: #4a4a4a; margin: 0 0 16px; }
+  .tag { display: inline-block; font-size: 12px; letter-spacing: .04em; text-transform: uppercase;
+         color: #6b6b6b; border: 1px solid #ddd9d1; border-radius: 999px; padding: 2px 9px; margin-bottom: 18px; }
+  a { color: #0b5cad; }
+  footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid #e6e4df; color: #6b6b6b; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+
+<span class="tag">Proposal</span>
+<h1>JobPosting structured data on corporate.target.com</h1>
+<p class="sub">What ten public job pages actually serve, and a corrected builder with 13 tests.
+Read-only: plain GET on public pages, no account, nothing on Target's site touched.</p>
+
+<h2>What the pages serve</h2>
+<p>Ten reqs checked on 14 Dec 2026 and checked again on 18 Dec 2026: eight in Bengaluru, two in
+Minnesota. All ten still fail the same way, four days later.</p>
+
+<table>
+  <thead><tr><th>What</th><th>As served</th><th>Reqs</th></tr></thead>
+  <tbody>
+    <tr><td>Description is HTML-escaped</td><td><code>&amp;lt;p&amp;gt;&amp;lt;b&amp;gt;</code> where the page says <code>&lt;p&gt;&lt;b&gt;</code></td><td>10 of 10</td></tr>
+    <tr><td>Map pin 126 km from the office</td><td><code>12.863059, 76.471949</code> instead of <code>13.041938, 77.619796</code></td><td>4 of 8 Bengaluru</td></tr>
+    <tr><td>State written as an entity</td><td><code>Karn&amp;#x101;taka</code> instead of <code>Karnataka</code></td><td>3 of 10</td></tr>
+    <tr><td>No expiry</td><td><code>validThrough</code> absent</td><td>10 of 10</td></tr>
+  </tbody>
+</table>
+
+<p>A JSON consumer gets the escaped characters literally, so a listing built from this shows
+<code>&lt;p&gt;</code> and <code>&lt;b&gt;</code> as visible text where formatting should be. Some
+strings are escaped twice, so <code>America&amp;#39;s</code> arrives as text rather than an apostrophe.
+The escaped markup is on both Minnesota reqs too, so the cause is the page template, not the India feed.</p>
+
+<pre><code>"description": "&amp;lt;p&amp;gt;&amp;lt;b&amp;gt;About us:&amp;lt;/b&amp;gt;&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;As a Fortune 50 ..."</code></pre>
+
+<p class="note">The pin is the same building with two different coordinates: four Bengaluru reqs use
+the Manyata Embassy Business Park pin, four use a point out past Mandya. Same address string,
+two sources feeding one template.</p>
+
+<h2>Closing a req did not fix it</h2>
+<p>One page from the first pass is gone: R0000477074 returned 404 on 18 Dec. The role now lives as
+R0000482679, and that req is the tenth page here, served by the same template at
+<code>/jobs/w26/79/engineer-target-india</code>. It carries all three symptoms at once: the description
+escaped, the state escaped, and the same 126 km pin.</p>
+
+<h2>The fix</h2>
+<p>Two functions in <code>src/jobPosting.js</code>: <code>buildJobPosting(raw)</code> and
+<code>validateJobPosting(raw)</code>.</p>
+<ul>
+  <li>decodes the description (bounded, so double escaping resolves and deep nesting cannot unspool) and strips script/style/iframe from it</li>
+  <li>decodes the address fields, so the escaped state name arrives as <code>Karnataka</code></li>
+  <li>checks the coordinates against the office profile and replaces a pin more than 2 km away; reqs with no office profile (retail, store) keep their own coordinates</li>
+  <li>adds <code>validThrough</code> from <code>datePosted</code> plus 45 days, leaving an explicit value alone</li>
+</ul>
+<p><code>validate.js</code> runs the validator over any captured page, and <code>--fix</code> prints the
+corrected block and re-validates it:</p>
+<pre><code>$ node validate.js data/job10.html
+job10.html  Engineer - Target India   (R0000482679)
+  ERROR   description contains HTML-escaped markup (consumers show "&amp;lt;p&amp;gt;" as text)
+  ERROR   jobLocation.address.addressRegion contains escaped characters (Karn&amp;#x101;taka)
+  ERROR   jobLocation.geo is 126 km from the Manyata Embassy Business Park office
+  warn    validThrough missing (recommended by Google Jobs)
+  warn    hiringOrganization.url missing
+1 page(s), 1 failing
+
+$ node validate.js --fix data/job10.html
+  ...
+  fixed block: clean
+1 page(s), 0 failing</code></pre>
+
+<h2>Tests</h2>
+<pre><code>$ node --test tests/jobPosting.test.js
+# tests 13
+# pass 13
+# fail 0</code></pre>
+<p>They cover the decoder, the double-escaped feed, the bounded decode, the Karnataka normalisation,
+the far coordinate being pulled back, a correct coordinate being left alone, non-India reqs being left
+alone, <code>validThrough</code> being added and preserved, idempotence and script stripping. Two
+assert the direction that matters: every captured page fails today, every corrected block passes.</p>
+
+<h2>Limits</h2>
+<ul>
+  <li>Read-only. No account, no login, no form submitted, no rate pushing. Nothing here is a security finding.</li>
+  <li>I could not check how Google actually renders these pages; the Rich Results Test needs a browser session and I did not run one. The claim is narrower: the markup as served does not say what the page says.</li>
+  <li>The 45-day <code>validThrough</code> window is a policy choice, not a fact about Target's postings.</li>
+  <li>The office coordinate comes from the four Bengaluru reqs that already carry the right value, not from a survey.</li>
+  <li>Results are read from saved captures. The repo has all ten, plus the script that regenerates the report.</li>
+</ul>
+
+<footer>
+Repo: <a href="https://github.com/prayas0709/target-jobposting-fix">github.com/prayas0709/target-jobposting-fix</a>
+&middot; per-req values in <code>evidence/report.md</code> and <code>evidence/report.json</code>
+</footer>
+
+</main>
+</body>
+</html>
